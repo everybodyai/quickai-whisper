@@ -11,7 +11,7 @@ the app (as they carry llama.cpp's `llama-server`), so QuickAI itself is plain R
 |---|---|
 | The program | [`src/main.cpp`](src/main.cpp) |
 | whisper.cpp | [`whisper.cpp/`](whisper.cpp), a git submodule at a release tag (now `v1.8.3`) |
-| The builds | [`build/`](build): `linux.sh`, `windows.sh` (both in Docker), `macos.sh` (on a Mac), `local.sh` |
+| The builds | [`build/`](build): `linux.sh`, `windows.sh` (both in Docker), `macos.sh` (on a Mac), `android.sh` (NDK), `local.sh` |
 | The test | [`tests/smoke.py`](tests/smoke.py) |
 | Releases | [`.github/workflows/release.yml`](.github/workflows/release.yml) |
 
@@ -55,6 +55,7 @@ with base and 4 to 5 s with small.
 | `quickai-whisper-<version>-linux-x86_64.tar.gz` | `quickai-whisper` and `quickai-whisper-avx2`, glibc 2.29 or newer, the C++ runtime linked in |
 | `quickai-whisper-<version>-windows-x86_64.zip` | `quickai-whisper.exe` and `quickai-whisper-avx2.exe`, needing no DLL beside them |
 | `quickai-whisper-<version>-macos-universal.tar.gz` | `quickai-whisper` for Apple silicon (Accelerate) and Intel, macOS 13.3 or newer |
+| `quickai-whisper-<version>-android.tar.gz` | `arm64-v8a/` and `x86_64/` `quickai-whisper`, Android 9 (API 28) or newer, needing no library beside it (the C++ runtime linked in); arm64 for ARMv8.2-A with the dot product, as QuickAI for Android's llama-server. Built by hand for QuickAI for Android, which packs it as a native library of its app; not a release package |
 
 Each package also has `LICENSE`, `LICENSE-whisper.cpp` and `README.txt`.
 
@@ -70,6 +71,7 @@ build/linux.sh                          # Docker: Ubuntu 20.04, for glibc 2.31
 build/windows.sh                        # Docker: MinGW-w64 on Ubuntu 24.04
 build/macos.sh                          # on a Mac with the Xcode Command Line Tools and cmake
 build/local.sh                          # this computer's cmake and compiler, for development
+build/android.sh                        # the Android NDK (ANDROID_NDK_HOME or the newest in ~/Android/Sdk/ndk)
 tests/smoke.py <program>                # downloads the base model into models/ once
 ```
 

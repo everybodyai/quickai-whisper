@@ -49,11 +49,13 @@ set(QUICKAI_WHISPER_NAME quickai-whisper CACHE STRING "the name of the program")
 set_target_properties(quickai-whisper PROPERTIES OUTPUT_NAME "${QUICKAI_WHISPER_NAME}")
 
 # the C and C++ runtimes linked in, so that the program needs nothing beside it: MinGW's DLLs on Windows, a libstdc++
-# as new as the build's on Linux
+# as new as the build's on Linux, libc++_shared.so on Android
 option(QUICKAI_WHISPER_STATIC_RUNTIME "link the C++ runtime in" ON)
 if (QUICKAI_WHISPER_STATIC_RUNTIME)
     if (MINGW)
         target_link_options(quickai-whisper PRIVATE -static)
+    elseif (ANDROID)
+        # the NDK's toolchain links it as ANDROID_STL says: build/android.sh says c++_static
     elseif (UNIX AND NOT APPLE)
         target_link_options(quickai-whisper PRIVATE -static-libstdc++ -static-libgcc)
     endif()
